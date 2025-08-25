@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Offers | Age Verification</title>
+  <link href="output.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <style>
+    @keyframes pulse-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(179, 107, 0, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(179, 107, 0, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(179, 107, 0, 0);
+      }
+    }
+
+    .pulse-glow {
+      animation: pulse-glow 2s infinite;
+    }
+
+    .scrollable-content {
+      max-height: 400px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #d97706 transparent;
+    }
+
+    .scrollable-content::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .scrollable-content::-webkit-scrollbar-thumb {
+      background-color: #d97706;
+      border-radius: 10px;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+
+
+
+  <script>
+    (function () {
+      // Initialize googletag if not already defined
+      window.googletag = window.googletag || { cmd: [] };
+
+      // Ad slot variables
+      let adSlot1, adSlot2, anchorSlot;
+      const refreshInterval = 30000; // 30 seconds - more user-friendly refresh rate
+      let refreshTimer;
+
+      // Function to set up ads
+      function setupAds() {
+        googletag.cmd.push(function () {
+          // Setup PubAds
+          const pubads = googletag.pubads();
+          pubads.enableSingleRequest();
+          pubads.setCentering(true);
+
+          // Apply geotargeting if available
+          if (window.geoTarget) {
+            pubads.setLocation(window.geoTarget);
+          }
+
+          // Define Ad Slots with consistent IDs
+          adSlot1 = googletag.defineSlot(
+            '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+            [[300, 250], [320, 480], [250, 250], [300, 100], 'fluid', [336, 280]],
+            'ad-slot-1'
+          ).addService(pubads);
+
+          adSlot2 = googletag.defineSlot(
+            '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+            [[300, 250], [320, 480], [250, 250], [300, 100], 'fluid', [336, 280]],
+            'ad-slot-2'
+          ).addService(pubads);
+
+          // Define anchor ad with proper ID
+          anchorSlot = googletag.defineOutOfPageSlot(
+            '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+            googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+          );
+
+          if (anchorSlot) {
+            anchorSlot.addService(pubads);
+            // Use the correct ID for the anchor ad
+            anchorSlot.setElementId('ad-anchor-slot');
+          }
+
+          // Event listeners for ad loading
+          pubads.addEventListener('slotRenderEnded', function (event) {
+            // Handle ad render events if needed
+            const slotId = event.slot.getSlotElementId();
+            const isEmpty = event.isEmpty;
+
+            // Example: hide containers with no ads
+            if (isEmpty && document.getElementById(slotId)) {
+              document.getElementById(slotId).style.display = 'none';
+            }
+          });
+
+          // Enable services
+          googletag.enableServices();
+
+          // Display ads
+          try {
+            if (document.getElementById('ad-slot-1')) {
+              googletag.display('ad-slot-1');
+            }
+            if (document.getElementById('ad-slot-2')) {
+              googletag.display('ad-slot-2');
+            }
+            if (document.getElementById('ad-anchor-slot')) {
+              googletag.display('ad-anchor-slot');
+            }
+          } catch (error) {
+            console.log('Error displaying ads:', error);
+          }
+
+          // Set up periodic refresh with error handling
+          setupAdRefresh();
+        });
+      }
+
+      // Function to handle ad refresh
+      function setupAdRefresh() {
+        if (refreshTimer) {
+          clearInterval(refreshTimer);
+        }
+
+        refreshTimer = setInterval(function () {
+          try {
+            // Only refresh if slots exist and are defined
+            const slotsToRefresh = [];
+            if (adSlot1) slotsToRefresh.push(adSlot1);
+            if (adSlot2) slotsToRefresh.push(adSlot2);
+
+            if (slotsToRefresh.length > 0) {
+              googletag.cmd.push(function () {
+                googletag.pubads().refresh(slotsToRefresh);
+              });
+            }
+          } catch (error) {
+            console.log('Error refreshing ads:', error);
+            clearInterval(refreshTimer); // Stop trying on persistent errors
+          }
+        }, refreshInterval);
+      }
+
+      // Check for ad blockers (simple detection)
+      function checkAdBlocker() {
+        const testAd = document.createElement('div');
+        testAd.innerHTML = '&nbsp;';
+        testAd.className = 'adsbox';
+        document.body.appendChild(testAd);
+
+        setTimeout(function () {
+          if (testAd.offsetHeight === 0) {
+            console.log('Ad blocker detected');
+            // You can show a message to users or implement fallback content
+          }
+          document.body.removeChild(testAd);
+        }, 100);
+      }
+
+      // Initialize ads when DOM is ready
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setupAds();
+        checkAdBlocker();
+      } else {
+        document.addEventListener('DOMContentLoaded', function () {
+          setupAds();
+          checkAdBlocker();
+        });
+      }
+
+      // Clean up on page unload
+      window.addEventListener('beforeunload', function () {
+        if (refreshTimer) {
+          clearInterval(refreshTimer);
+        }
+      });
+    })();
+
+  </script>
+
+
+  <style>
+    body {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      color: var(--text-light);
+    }
+
+    .header {
+      background: rgba(243, 242, 245, 0.95);
+      backdrop-filter: blur(15px);
+      width: 100%;
+      padding: 1rem 0;
+      box-shadow: 0 5px 25px var(--shadow-dark);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      border-bottom: 3px solid var(--accent-gold);
+    }
+
+    .header-content {
+      width: 100%;
+      max-width: 425px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.5rem;
+    }
+
+    #banner-ad {
+      width: 100%;
+      max-width: 425px;
+      margin: 1rem auto 0.5rem;
+      padding: 0.5rem;
+      background: hsl(240, 6%, 97%);
+      box-shadow: 0 4px 15px var(--shadow-dark);
+      border-radius: 8px;
+      position: relative;
+      text-align: center;
+      border: 1px solid var(--accent-gold);
+    }
+
+    #banner-ad::before {
+      content: "Advertisement";
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-gold);
+      background: var(--primary-dark);
+      padding: 0 8px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-gold);
+    }
+
+    .ad-divider {
+      width: 90%;
+      max-width: 425px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      margin: 0.5rem auto;
+    }
+
+    .verification-container {
+      width: 100%;
+      max-width: 425px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 1rem;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 768px) {
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+
+</head>
+
+<body class="bg-rose-50 min-h-screen flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-md text-center space-y-6">
+
+    <!-- ads  -->
+    <div id="banner-ad" class="ads-box" style="min-height: 250px;">
+      <div id="ad-slot-1" class="ad-container" style="display: block !important;"></div>
+    </div>
+
+    <!-- Main Card -->
+    <div
+      class="bg-gradient-to-br from-rose-100 to-rose-200 p-6 rounded-2xl shadow-xl animate__animated animate__fadeIn">
+      <h1 class="text-3xl font-bold text-amber-800 mb-2">Global Credit Card Offers</h1>
+      <p class="text-amber-700 mb-4">Premium benefits from top international banks</p>
+
+      <div class="mb-4">
+        <!-- Changed pizza icon to credit card image -->
+        <img src="https://cdn-icons-png.flaticon.com/512/254/254638.png" alt="Credit Card"
+          class="w-48 h-32 mx-auto mb-3 animate__animated animate__pulse animate__infinite object-contain">
+        <!-- Age Verification Buttons moved to top -->
+        <p class="text-amber-900 mb-4 font-medium">Please verify your age to continue</p>
+        <div class="space-y-3 mb-6">
+          <button onclick="window.location.href='offers.html'"
+            class="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-lg font-bold transform transition hover:scale-105 hover:shadow-lg pulse-glow flex items-center justify-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            I'm 18 or Older
+          </button>
+          <button onclick="window.location.href='apply.html'"
+            class="w-full py-3 bg-gradient-to-r from-amber-400 to-amber-500 text-amber-900 rounded-lg font-bold transform transition hover:scale-105 hover:shadow-lg flex items-center justify-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+            </svg>
+            I'm Under 18
+          </button>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="scrollable-content bg-white bg-opacity-50 rounded-xl p-4 text-left">
+          <!-- Existing content remains unchanged -->
+          <!-- Adding new credit card content below -->
+
+          <h3 class="text-xl font-bold text-amber-800 mt-4 mb-2">Premium Global Card Offers</h3>
+          <div class="bg-amber-50 p-3 rounded-lg mb-3">
+            <h4 class="font-bold text-amber-700">American Express Platinum Card</h4>
+            <ul class="list-disc list-inside text-sm text-amber-800 space-y-1 mt-1">
+              <li>5X Membership Rewards on flights</li>
+              <li>Unlimited Priority Pass lounge access</li>
+              <li>$200 annual airline fee credit</li>
+              <li>Global Entry/TSA PreCheck credit</li>
+              <li>Fine Hotels & Resorts program</li>
+            </ul>
+          </div>
+
+          <div class="bg-rose-50 p-3 rounded-lg mb-3">
+            <h4 class="font-bold text-amber-700">Chase Sapphire Reserve®</h4>
+            <ul class="list-disc list-inside text-sm text-amber-800 space-y-1 mt-1">
+              <li>60,000 bonus points after $4,000 spend</li>
+              <li>3X points on travel & dining worldwide</li>
+              <li>$300 annual travel credit</li>
+              <li>1:1 point transfer to leading programs</li>
+              <li>Primary rental car insurance</li>
+            </ul>
+          </div>
+
+          <h3 class="text-xl font-bold text-amber-800 mt-4 mb-2">International Travel Benefits</h3>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div class="bg-amber-100 p-2 rounded-lg text-center">
+              <p class="text-xs font-bold text-amber-800">Lounge Access</p>
+              <p class="text-xxs">Global network</p>
+            </div>
+            <div class="bg-amber-100 p-2 rounded-lg text-center">
+              <p class="text-xs font-bold text-amber-800">No Forex Fees</p>
+              <p class="text-xxs">0% on all currencies</p>
+            </div>
+            <div class="bg-amber-100 p-2 rounded-lg text-center">
+              <p class="text-xs font-bold text-amber-800">Hotel Upgrades</p>
+              <p class="text-xxs">Elite status</p>
+            </div>
+            <div class="bg-amber-100 p-2 rounded-lg text-center">
+              <p class="text-xs font-bold text-amber-800">Travel Insurance</p>
+              <p class="text-xxs">$1M coverage</p>
+            </div>
+          </div>
+
+          <h3 class="text-xl font-bold text-amber-800 mt-4 mb-2">Global Shopping Benefits</h3>
+          <div class="bg-rose-50 p-3 rounded-lg">
+            <ul class="list-disc list-inside text-sm text-amber-800 space-y-1">
+              <li>Extended warranty on purchases worldwide</li>
+              <li>Purchase protection against damage/theft</li>
+              <li>Exclusive access to events and sales</li>
+              <li>Concierge service available 24/7</li>
+              <li>Cashback rewards on all purchases</li>
+            </ul>
+          </div>
+          <!-- End of new content -->
+        </div>
+
+        <!-- ads units  -->
+        <div id="banner-ad" class="ads-box" style="min-height: 250px;">
+          <div id="ad-slot-2" class="ad-container" style="display: block !important;"></div>
+        </div>
+
+        <!-- Offer Badges -->
+        <div class="bg-amber-800 bg-opacity-10 rounded-lg p-3 mt-4">
+          <p class="text-amber-900 font-medium mb-1">Current Top Offers</p>
+          <div class="flex flex-wrap justify-center gap-2 text-xs">
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">5% Cashback</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">0% Forex</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">Free Lounge</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">60K Points</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">No Fee</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">3X Rewards</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">Travel Credit</span>
+            <span class="bg-amber-600 text-white px-2 py-1 rounded-full">Elite Status</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Note -->
+      <div class="mt-4 text-xs text-amber-800">
+        <p>By continuing, you agree to our <a href="#" class="underline">Terms</a> and <a href="#"
+            class="underline">Privacy Policy</a>. All credit cards are subject to bank approval. Offers may vary based
+          on applicant's credit profile and eligibility criteria as determined by partner banks in your country.</p>
+      </div>
+    </div>
+  </div>
+
+   <!-- ads  -->
+    <div id="ad-anchor-slot"></div>
+
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert('Right-click is disabled to protect our content.');
+        });
+
+        // Disable keyboard shortcuts
+        document.onkeydown = function (e) {
+            if (
+                (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'c' || e.key === 'i' || e.key === 'j')) ||
+                e.key === 'F12' ||
+                (e.metaKey && e.altKey && e.key === 'i')
+            ) {
+                e.preventDefault();
+                alert('Access to developer tools and source code is disabled to protect our content.');
+                return false;
+            }
+            return true;
+        };
+
+        // Disable text selection
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+
+        // Disable drag and drop
+        document.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+    <script>
+        window.googletag = window.googletag || { cmd: [] };
+        var anchorSlot;
+        googletag.cmd.push(function () {
+            anchorSlot = googletag.defineOutOfPageSlot('/22792691312,23309407248/web_niveshdoze.com_display_banner_6', googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
+            if (anchorSlot) {
+                anchorSlot.addService(googletag.pubads());
+            }
+            googletag.pubads().enableSingleRequest();
+            googletag.enableServices();
+        });
+    </script>
+
+    <script>
+        (function () {
+            document.addEventListener("DOMContentLoaded", function () {
+                console.log("DOM fully loaded.");
+
+                function showRewardedAd() {
+                    if (!window.googletag || !googletag.cmd) {
+                        console.error("Google Ad Manager is not properly initialized.");
+                        return;
+                    }
+
+                    googletag.cmd.push(function () {
+                        try {
+                            const rewardedSlot = googletag
+                                .defineOutOfPageSlot('/22792691312,23309407248/web_niveshdoze.com_display_banner_6', googletag.enums.OutOfPageFormat.REWARDED)
+                                .addService(googletag.pubads());
+
+                            googletag.enableServices();
+                            googletag.display(rewardedSlot);
+                            console.log("Attempting to display rewarded ad...");
+
+                            googletag.pubads().addEventListener("rewardedSlotReady", function (evt) {
+                                console.log("Rewarded ad ready.");
+                                evt.makeRewardedVisible();
+                            });
+
+                            googletag.pubads().addEventListener("rewardedSlotClosed", function () {
+                                console.log("Ad closed.");
+                                googletag.destroySlots([rewardedSlot]);
+                            });
+                        } catch (error) {
+                            console.error("Error during ad setup:", error);
+                        }
+                    });
+                }
+
+                // Add 2-second delay before showing the rewarded ad
+                setTimeout(function () {
+                    console.log("2 seconds elapsed, showing rewarded ad...");
+                    showRewardedAd();
+                }, 2000); // 2000 milliseconds = 2 seconds
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

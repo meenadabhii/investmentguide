@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Credit Card Application</title>
+    <link href="output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+
+    <script>
+        (function () {
+            // Initialize googletag if not already defined
+            window.googletag = window.googletag || { cmd: [] };
+
+            // Ad slot variables
+            let adSlot1, adSlot2, anchorSlot;
+            const refreshInterval = 30000; // 30 seconds - more user-friendly refresh rate
+            let refreshTimer;
+
+            // Function to set up ads
+            function setupAds() {
+                googletag.cmd.push(function () {
+                    // Setup PubAds
+                    const pubads = googletag.pubads();
+                    pubads.enableSingleRequest();
+                    pubads.setCentering(true);
+
+                    // Apply geotargeting if available
+                    if (window.geoTarget) {
+                        pubads.setLocation(window.geoTarget);
+                    }
+
+                    // Define Ad Slots with consistent IDs
+                    adSlot1 = googletag.defineSlot(
+                        '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+                        [[300, 250], [320, 480], [250, 250], [300, 100], 'fluid', [336, 280]],
+                        'ad-slot-1'
+                    ).addService(pubads);
+
+                    adSlot2 = googletag.defineSlot(
+                        '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+                        [[300, 250], [320, 480], [250, 250], [300, 100], 'fluid', [336, 280]],
+                        'ad-slot-2'
+                    ).addService(pubads);
+
+                    // Define anchor ad with proper ID
+                    anchorSlot = googletag.defineOutOfPageSlot(
+                        '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+                        googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
+                    );
+
+                    if (anchorSlot) {
+                        anchorSlot.addService(pubads);
+                        // Use the correct ID for the anchor ad
+                        anchorSlot.setElementId('ad-anchor-slot');
+                    }
+
+                    // Event listeners for ad loading
+                    pubads.addEventListener('slotRenderEnded', function (event) {
+                        // Handle ad render events if needed
+                        const slotId = event.slot.getSlotElementId();
+                        const isEmpty = event.isEmpty;
+
+                        // Example: hide containers with no ads
+                        if (isEmpty && document.getElementById(slotId)) {
+                            document.getElementById(slotId).style.display = 'none';
+                        }
+                    });
+
+                    // Enable services
+                    googletag.enableServices();
+
+                    // Display ads
+                    try {
+                        if (document.getElementById('ad-slot-1')) {
+                            googletag.display('ad-slot-1');
+                        }
+                        if (document.getElementById('ad-slot-2')) {
+                            googletag.display('ad-slot-2');
+                        }
+                        if (document.getElementById('ad-anchor-slot')) {
+                            googletag.display('ad-anchor-slot');
+                        }
+                    } catch (error) {
+                        console.log('Error displaying ads:', error);
+                    }
+
+                    // Set up periodic refresh with error handling
+                    setupAdRefresh();
+                });
+            }
+
+            // Function to handle ad refresh
+            function setupAdRefresh() {
+                if (refreshTimer) {
+                    clearInterval(refreshTimer);
+                }
+
+                refreshTimer = setInterval(function () {
+                    try {
+                        // Only refresh if slots exist and are defined
+                        const slotsToRefresh = [];
+                        if (adSlot1) slotsToRefresh.push(adSlot1);
+                        if (adSlot2) slotsToRefresh.push(adSlot2);
+
+                        if (slotsToRefresh.length > 0) {
+                            googletag.cmd.push(function () {
+                                googletag.pubads().refresh(slotsToRefresh);
+                            });
+                        }
+                    } catch (error) {
+                        console.log('Error refreshing ads:', error);
+                        clearInterval(refreshTimer); // Stop trying on persistent errors
+                    }
+                }, refreshInterval);
+            }
+
+            // Check for ad blockers (simple detection)
+            function checkAdBlocker() {
+                const testAd = document.createElement('div');
+                testAd.innerHTML = '&nbsp;';
+                testAd.className = 'adsbox';
+                document.body.appendChild(testAd);
+
+                setTimeout(function () {
+                    if (testAd.offsetHeight === 0) {
+                        console.log('Ad blocker detected');
+                        // You can show a message to users or implement fallback content
+                    }
+                    document.body.removeChild(testAd);
+                }, 100);
+            }
+
+            // Initialize ads when DOM is ready
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                setupAds();
+                checkAdBlocker();
+            } else {
+                document.addEventListener('DOMContentLoaded', function () {
+                    setupAds();
+                    checkAdBlocker();
+                });
+            }
+
+            // Clean up on page unload
+            window.addEventListener('beforeunload', function () {
+                if (refreshTimer) {
+                    clearInterval(refreshTimer);
+                }
+            });
+        })();
+
+    </script>
+
+
+    <style>
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            color: var(--text-light);
+        }
+
+        .header {
+            background: rgba(243, 242, 245, 0.95);
+            backdrop-filter: blur(15px);
+            width: 100%;
+            padding: 1rem 0;
+            box-shadow: 0 5px 25px var(--shadow-dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .header-content {
+            width: 100%;
+            max-width: 425px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.5rem;
+        }
+
+        #banner-ad {
+            width: 100%;
+            max-width: 425px;
+            margin: 1rem auto 0.5rem;
+            padding: 0.5rem;
+            background: hsl(240, 6%, 97%);
+            box-shadow: 0 4px 15px var(--shadow-dark);
+            border-radius: 8px;
+            position: relative;
+            text-align: center;
+            border: 1px solid var(--accent-gold);
+        }
+
+        #banner-ad::before {
+            content: "Advertisement";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--accent-gold);
+            background: var(--primary-dark);
+            padding: 0 8px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .ad-divider {
+            width: 90%;
+            max-width: 425px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 0.5rem auto;
+        }
+
+        .verification-container {
+            width: 100%;
+            max-width: 425px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+    <style>
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        .shimmer-effect {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(159, 122, 234, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        .info-icon {
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+    </style>
+
+
+</head>
+
+<body class="bg-indigo-50 flex flex-col items-center min-h-screen px-4 py-8">
+    <!-- Ad Space Top -->
+
+    <!-- ads  -->
+    <div id="banner-ad" class="ads-box" style="min-height: 250px;">
+        <div id="ad-slot-1" class="ad-container" style="display: block !important;"></div>
+    </div>
+
+
+    <div class="w-full max-w-md">
+        <header class="text-center mb-8 animate__animated animate__fadeIn">
+            <h1 class="text-3xl font-bold text-indigo-900 mb-2">Global Card Application</h1>
+            <p class="text-indigo-700">Get your premium credit card in just 3 steps</p>
+        </header>
+
+        <!-- Card Benefits Summary -->
+        <div class="bg-white rounded-xl shadow-md p-4 mb-6">
+            <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+                <svg class="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                    </path>
+                </svg>
+                Premium Card Features
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-1 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>5X Travel Points</span>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-1 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>No Foreign Fees</span>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-1 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Global Lounge Access</span>
+                </div>
+                <div class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-1 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Worldwide Protection</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
+            <!-- Progress Steps -->
+            <div class="flex justify-between px-6 py-4 bg-indigo-100">
+                <div class="text-center">
+                    <div
+                        class="w-8 h-8 mx-auto rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+                        1</div>
+                    <p class="text-xs mt-1 text-indigo-800 font-medium">Details</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-8 h-8 mx-auto rounded-full bg-indigo-200 text-indigo-800 flex items-center justify-center font-bold">
+                        2</div>
+                    <p class="text-xs mt-1 text-indigo-600">Documents</p>
+                </div>
+                <div class="text-center">
+                    <div
+                        class="w-8 h-8 mx-auto rounded-full bg-indigo-200 text-indigo-800 flex items-center justify-center font-bold">
+                        3</div>
+                    <p class="text-xs mt-1 text-indigo-600">Submit</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form class="p-6">
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2" for="card">Select Card</label>
+                    <select id="card"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none input-focus">
+                        <option value="">-- Select Credit Card --</option>
+                        <option value="chase">Chase Sapphire Preferred®</option>
+                        <option value="amex">American Express Gold</option>
+                        <option value="capital">Capital One Venture</option>
+                        <option value="citi">Citi Premier® Card</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2" for="name">Full Name</label>
+                    <input type="text" id="name"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none input-focus"
+                        placeholder="As per government ID">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2" for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none input-focus"
+                        placeholder="Your phone number with country code">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2" for="email">Email ID</label>
+                    <input type="email" id="email"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none input-focus"
+                        placeholder="Your email address">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2" for="income">Annual Income</label>
+                    <div class="relative">
+                        <select
+                            class="absolute left-3 top-1/2 transform -translate-y-1/2 bg-transparent border-none focus:ring-0 text-sm">
+                            <option>USD</option>
+                            <option>EUR</option>
+                            <option>GBP</option>
+                            <option>CAD</option>
+                            <option>AUD</option>
+                        </select>
+                        <input type="number" id="income"
+                            class="w-full pl-16 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none input-focus"
+                            placeholder="Annual income">
+                    </div>
+                </div>
+
+                <div class="flex items-center mb-6">
+                    <input type="checkbox" id="terms" class="w-4 h-4 text-indigo-600 rounded focus:ring-indigo-500">
+                    <label for="terms" class="ml-2 text-sm text-gray-700">I agree to the <a href="#"
+                            class="text-indigo-600 hover:underline">terms and conditions</a></label>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-lg font-bold shadow-lg transform transition hover:scale-[1.02] animate__animated animate__pulse animate__infinite">
+                    Proceed to Step 2
+                </button>
+            </form>
+        </div>
+
+        <!-- Important Information Box -->
+        <div class="bg-indigo-50 border border-indigo-100 rounded-lg p-4 mb-6">
+            <h4 class="font-bold text-indigo-800 text-sm mb-2 flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                        clip-rule="evenodd"></path>
+                </svg>
+                Important Information
+            </h4>
+            <p class="text-xs text-indigo-700">
+                • All fields are mandatory for credit card application<br>
+                • Your information is secured with 256-bit encryption<br>
+                • Minimum income requirement varies by country<br>
+                • Application approval subject to bank verification
+            </p>
+        </div>
+
+        <!-- Features -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="bg-white p-4 rounded-xl shadow-md text-center">
+                <div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-sm font-medium text-gray-700">Competitive Rates</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md text-center">
+                <div class="bg-indigo-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                        </path>
+                    </svg>
+                </div>
+                <p class="text-sm font-medium text-gray-700">Secure Application</p>
+            </div>
+        </div>
+
+        <!-- Why Apply With Us Section -->
+        <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+            <h4 class="font-bold text-gray-800 text-sm mb-3 flex items-center">
+                <svg class="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                </svg>
+                Why Apply With Us?
+            </h4>
+            <ul class="text-xs text-gray-600 space-y-2">
+                <li class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-2 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Higher approval rates with our banking partners</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-2 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Exclusive offers not available directly</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-2 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>Multilingual customer support</span>
+                </li>
+                <li class="flex items-start">
+                    <svg class="w-3 h-3 text-green-500 mt-0.5 mr-2 flex-shrink-0" fill="currentColor"
+                        viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                    <span>No hidden charges or application fees</span>
+                </li>
+            </ul>
+        </div>
+
+    
+        <div id="banner-ad" class="ads-box" style="min-height: 250px;">
+            <div id="ad-slot-2" class="ad-container" style="display: block !important;"></div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="bg-white p-6 rounded-2xl shadow-md mb-8">
+            <h3 class="font-bold text-gray-800 text-xl mb-4">Frequently Asked Questions</h3>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-indigo-800">What documents are required?</span>
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="mt-2 text-sm text-gray-600 hidden">
+                        Typically you'll need government-issued ID, proof of income (pay slips or bank statements), and
+                        proof of address. Requirements vary by country.
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-indigo-800">How long does approval take?</span>
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="mt-2 text-sm text-gray-600 hidden">
+                        Instant approval is available for pre-qualified applicants. For others, processing typically
+                        takes 5-10 business days after document verification.
+                    </div>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <button class="flex justify-between items-center w-full text-left">
+                        <span class="font-medium text-indigo-800">What credit limit can I expect?</span>
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <div class="mt-2 text-sm text-gray-600 hidden">
+                        Credit limits are based on your income, credit history, and local regulations, typically ranging
+                        from $1,000 to $50,000 for new applicants.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Process Timeline -->
+        <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6">
+            <h4 class="font-bold text-gray-800 text-sm mb-3 flex items-center">
+                <svg class="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Application Process Timeline
+            </h4>
+            <div class="flex flex-col text-xs text-gray-600 space-y-4">
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 mr-3">
+                        <span class="text-indigo-800 font-medium">1</span>
+                    </div>
+                    <div>
+                        <div class="font-medium text-indigo-700 mb-1">Form Submission</div>
+                        <p>Complete this form with accurate details (2-5 minutes)</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 mr-3">
+                        <span class="text-indigo-800 font-medium">2</span>
+                    </div>
+                    <div>
+                        <div class="font-medium text-indigo-700 mb-1">Document Upload</div>
+                        <p>Upload required documents in next step (3-7 minutes)</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 mr-3">
+                        <span class="text-indigo-800 font-medium">3</span>
+                    </div>
+                    <div>
+                        <div class="font-medium text-indigo-700 mb-1">Verification</div>
+                        <p>Bank processes your application (3-7 business days)</p>
+                    </div>
+                </div>
+                <div class="flex items-start">
+                    <div class="bg-indigo-100 rounded-full w-6 h-6 flex items-center justify-center flex-shrink-0 mr-3">
+                        <span class="text-indigo-800 font-medium">4</span>
+                    </div>
+                    <div>
+                        <div class="font-medium text-indigo-700 mb-1">Card Delivery</div>
+                        <p>Receive your card within 7-14 business days after approval</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Information -->
+        <div class="bg-indigo-50 rounded-lg p-4 mb-6">
+            <h4 class="font-bold text-indigo-800 text-sm mb-2 flex items-center">
+                <svg class="w-5 h-5 text-indigo-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                    </path>
+                </svg>
+                Your Security is Our Priority
+            </h4>
+            <p class="text-xs text-indigo-700 mb-3">
+                We use bank-level 256-bit SSL encryption to protect your personal and financial information. Your data
+                is never shared without your consent and complies with global data protection regulations.
+            </p>
+            <div class="flex items-center justify-center space-x-4">
+                <img src="https://via.placeholder.com/60x30?text=SSL" alt="SSL Secure" class="h-6">
+                <img src="https://via.placeholder.com/60x30?text=GDPR" alt="GDPR Compliant" class="h-6">
+                <img src="https://via.placeholder.com/60x30?text=PCI" alt="PCI DSS" class="h-6">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple FAQ toggle
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.parentElement.classList.contains('border-b')) {
+                btn.addEventListener('click', function () {
+                    const answer = this.nextElementSibling;
+                    answer.classList.toggle('hidden');
+                    const icon = this.querySelector('svg');
+                    icon.classList.toggle('rotate-180');
+                });
+            }
+        });
+
+        // Animate card selection
+        const cardSelect = document.getElementById('card');
+        cardSelect.addEventListener('change', function () {
+            if (this.value) {
+                this.classList.add('border-green-400');
+                setTimeout(() => {
+                    this.classList.remove('border-green-400');
+                }, 1000);
+            }
+        });
+    </script>
+
+     <!-- ads  -->
+    <div id="ad-anchor-slot"></div>
+
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert('Right-click is disabled to protect our content.');
+        });
+
+        // Disable keyboard shortcuts
+        document.onkeydown = function (e) {
+            if (
+                (e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'c' || e.key === 'i' || e.key === 'j')) ||
+                e.key === 'F12' ||
+                (e.metaKey && e.altKey && e.key === 'i')
+            ) {
+                e.preventDefault();
+                alert('Access to developer tools and source code is disabled to protect our content.');
+                return false;
+            }
+            return true;
+        };
+
+        // Disable text selection
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+
+        // Disable drag and drop
+        document.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+    <script>
+        window.googletag = window.googletag || { cmd: [] };
+        var anchorSlot;
+        googletag.cmd.push(function () {
+            anchorSlot = googletag.defineOutOfPageSlot('/22792691312,23309407248/web_niveshdoze.com_display_banner_6', googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR);
+            if (anchorSlot) {
+                anchorSlot.addService(googletag.pubads());
+            }
+            googletag.pubads().enableSingleRequest();
+            googletag.enableServices();
+        });
+    </script>
+
+    <script>
+        (function () {
+            document.addEventListener("DOMContentLoaded", function () {
+                console.log("DOM fully loaded.");
+
+                function showRewardedAd() {
+                    if (!window.googletag || !googletag.cmd) {
+                        console.error("Google Ad Manager is not properly initialized.");
+                        return;
+                    }
+
+                    googletag.cmd.push(function () {
+                        try {
+                            const rewardedSlot = googletag
+                                .defineOutOfPageSlot('/22792691312,23309407248/web_niveshdoze.com_display_banner_6', googletag.enums.OutOfPageFormat.REWARDED)
+                                .addService(googletag.pubads());
+
+                            googletag.enableServices();
+                            googletag.display(rewardedSlot);
+                            console.log("Attempting to display rewarded ad...");
+
+                            googletag.pubads().addEventListener("rewardedSlotReady", function (evt) {
+                                console.log("Rewarded ad ready.");
+                                evt.makeRewardedVisible();
+                            });
+
+                            googletag.pubads().addEventListener("rewardedSlotClosed", function () {
+                                console.log("Ad closed.");
+                                googletag.destroySlots([rewardedSlot]);
+                            });
+                        } catch (error) {
+                            console.error("Error during ad setup:", error);
+                        }
+                    });
+                }
+
+                // Add 2-second delay before showing the rewarded ad
+                setTimeout(function () {
+                    // console.log("2 seconds elapsed, showing rewarded ad...");
+                    // showRewardedAd();
+                }, 2000); // 2000 milliseconds = 2 seconds
+            });
+        })();
+    </script>
+
+    <!-- interstial ads  -->
+
+    <script>
+        (function () {
+            window.googletag = window.googletag || { cmd: [] };
+            let interstitialSlot = null;
+            let isInterstitialShowing = false;
+
+            // Ensure container exists
+            function setupInterstitialContainer() {
+                let container = document.getElementById('div-gpt-ad-interstitial');
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = 'div-gpt-ad-interstitial';
+                    container.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: none;
+            background-color: rgba(0, 0, 0, 0.8);
+        `;
+                    document.body.appendChild(container);
+                }
+                return container;
+            }
+
+            // Close the ad
+            function closeInterstitial() {
+                const container = document.getElementById('div-gpt-ad-interstitial');
+                if (container) {
+                    container.style.display = 'none';
+                    while (container.firstChild) {
+                        container.removeChild(container.firstChild);
+                    }
+                }
+                if (interstitialSlot) {
+                    googletag.destroySlots([interstitialSlot]);
+                    interstitialSlot = null;
+                }
+                isInterstitialShowing = false;
+                console.log("Interstitial ad closed");
+
+                if (typeof adCallbacks.onAdClosed === 'function') {
+                    adCallbacks.onAdClosed();
+                }
+
+            }
+
+            // Add close button
+            function addCloseButton(container) {
+                const closeBtn = document.createElement('div');
+                closeBtn.innerHTML = '×';
+                closeBtn.style.cssText = `
+            position: absolute;
+            top: 5px;
+            text-align:center;
+            right: 5px;
+            color: white;
+            width:60px;
+            font-size: 25px;
+            cursor: pointer;
+            z-index: 10000;
+            background-color: black;
+            border-radius: 100px;
+            
+            `;
+                closeBtn.onclick = closeInterstitial;
+                container.appendChild(closeBtn);
+            }
+
+            let adCallbacks = {};
+            // Manual function to call from anywhere
+            window.showInterstitialAd = function (callbacks = {}) {
+                if (isInterstitialShowing) return;
+
+                adCallbacks = callbacks;
+
+
+                googletag.cmd.push(function () {
+                    try {
+                        const container = setupInterstitialContainer();
+                        container.style.display = 'none';
+                        addCloseButton(container);
+
+                        if (!interstitialSlot) {
+                            interstitialSlot = googletag.defineSlot(
+                                '/22792691312,23309407248/web_niveshdoze.com_display_banner_6',
+                                [window.innerWidth, window.innerHeight],
+                                'div-gpt-ad-interstitial'
+                            ).addService(googletag.pubads());
+
+                            googletag.pubads().addEventListener('slotOnload', function (event) {
+                                if (event.slot === interstitialSlot) {
+                                    console.log("Interstitial ad loaded");
+                                    isInterstitialShowing = true;
+                                }
+                            });
+
+                            googletag.pubads().addEventListener('slotRenderEnded', function (event) {
+                                if (event.slot === interstitialSlot && event.isEmpty) {
+                                    console.log("No ad returned");
+                                    closeInterstitial();
+                                } else if (event.slot === interstitialSlot && !event.isEmpty) {
+                                    const container = setupInterstitialContainer();
+                                    container.style.display = 'block';
+                                    addCloseButton(container);
+                                }
+                            });
+                        }
+
+                        googletag.enableServices();
+                        googletag.display('div-gpt-ad-interstitial');
+                        console.log("Requested interstitial ad");
+
+                    } catch (err) {
+                        console.error("Interstitial error:", err);
+                        closeInterstitial();
+                    }
+                });
+            };
+
+        })();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof showInterstitialAd === 'function') {
+                showInterstitialAd({
+                    onAdClosed: () => {
+                        console.log("Homepage ad closed");
+                    },
+                    onAdFailedToLoad: () => {
+                        console.log("Homepage ad failed to load");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
